@@ -117,6 +117,7 @@ const getTabLogos = (tab: Tab, industry: Vertical): { name: string; src: string 
 
 const getTraditionalBottlenecks = (kpiId: string): string[] => {
   switch (kpiId) {
+    // Construction
     case "const-winrate":
       return [
         "Estimators manually track bid invites in scattered spreadsheets.",
@@ -153,13 +154,21 @@ const getTraditionalBottlenecks = (kpiId: string): string[] => {
         "Under-billings and over-billings are identified weeks after the close of the month.",
         "No early warning systems for project cost overruns."
       ];
-    case "law-inbound":
+
+    // Law
+    case "law-mandates":
       return [
         "Intake coordinators copy consultation details from website forms to Clio.",
         "Conflict checks require manually searching old client folders and databases.",
         "No automated follow-up, causing potential clients to choose other firms."
       ];
-    case "law-conflict":
+    case "law-retainer":
+      return [
+        "Outstanding retainer requests are tracked on manual sheets and followed up ad-hoc.",
+        "Retainer payments are verified by bank log checks, causing reconciliation delays.",
+        "New client onboarding waits for retainer clearance, losing momentum."
+      ];
+    case "law-conflicts":
       return [
         "Checking database conflicts is delayed by staff bottlenecks.",
         "No central search query across marketing, billing, and matter platforms.",
@@ -171,95 +180,93 @@ const getTraditionalBottlenecks = (kpiId: string): string[] => {
         "Review deadlines are kept on personal calendar invites rather than centralized matter files.",
         "Attorneys waste hours searching for key exhibits in unindexed document repositories."
       ];
-    case "law-billable":
-      return [
-        "Attorneys keep track of hours on scratchpads, leading to missed billing entries.",
-        "Manual time reconciliation at the end of the month delays invoice generation.",
-        "Partners lack visibility into active matter utilization and billing efficiency."
-      ];
     case "law-iolta":
       return [
         "Trust funds (IOLTA) must be manually reconciled with billing ledger in Clio.",
         "Retainer depletion alerts are calculated manually, leading to work without active trust balances.",
         "Manual invoice creation for trust disbursements takes hours of bookkeeping time."
       ];
-    case "law-aging":
+    case "law-hours":
       return [
-        "AR reports are run manually, with collections outreach done ad-hoc.",
-        "Outstanding invoice reminders are sent by hand, delaying collection cycles.",
-        "Lack of real-time cash flow visibility hampers partner distribution decisions."
+        "Attorneys keep track of hours on scratchpads, leading to missed billing entries.",
+        "Manual time reconciliation at the end of the month delays invoice generation.",
+        "Partners lack visibility into active matter utilization and billing efficiency."
       ];
-    case "arch-zoning":
+
+    // Architecture
+    case "arch-approvals":
+      return [
+        "Client feedback on schematic design sheets is scattered across email threads.",
+        "Revision requests are transcribed manually into architect task logs.",
+        "Schematic design phases drag on without structured client sign-offs."
+      ];
+    case "arch-leads":
+      return [
+        "Architectural leads from design portals sit in email inboxes with slow response times.",
+        "Budget and feasibility requirements are not collected during intake calls.",
+        "Lead records are not synced with design proposals, causing loss of context."
+      ];
+    case "arch-permits":
       return [
         "Zoning bylaws and parcel constraints are compiled manually from GIS databases.",
         "Ordinance updates are tracked by checking municipal websites weekly.",
         "Feasibility studies require manual layout checks, delaying site selection."
       ];
-    case "arch-intake":
+    case "arch-audits":
       return [
-        "Prospect site ideas and inspiration links are stored in loose emails and texts.",
-        "Initial client budget details are kept separate from project design models.",
-        "Pre-design checklists require manual verification and email follow-ups."
+        "Architects manually transcribe site inspection notes and photos into field reports.",
+        "Discrepancies between physical site and plans are emailed ad-hoc to engineers.",
+        "Site report generation lags by days, delaying critical foundation approvals."
       ];
-    case "arch-review":
-      return [
-        "Design review markup cycles are managed via PDF attachments and emails.",
-        "Client approvals are not timestamped or centralized, leading to revision disputes.",
-        "Renderings and drawings are manually exported and shared via third-party storage."
-      ];
-    case "arch-contractors":
-      return [
-        "RFI logs are maintained in spreadsheet formats, causing delayed field answers.",
-        "Submittals and product specifications are reviewed via email threads.",
-        "Lack of single system results in contractors building off outdated revisions."
-      ];
-    case "arch-recovery":
-      return [
-        "Plotter, printing, and modeling costs are manually recorded on paper sheets.",
-        "Reimbursable project expenses are reconciled with invoice sheets at month-end.",
-        "Unbilled reimbursables go unrecovered, directly impacting firm margins."
-      ];
-    case "arch-billing":
+    case "arch-payments":
       return [
         "Drafting hours are manually aggregated against design fee phases.",
         "Hourly progress invoices are created manually, leading to invoicing errors.",
         "Lack of real-time fee-to-burn tracking results in unexpected project overruns."
       ];
-    case "solar-leads":
+    case "arch-recovery":
+      return [
+        "Material variance costs are verified manually by comparing purchase orders against specs.",
+        "Cost recovery claims lag by weeks, letting variance terms expire.",
+        "No automated log of material substitution requests and manufacturer quotes."
+      ];
+
+    // Solar
+    case "solar-offset":
       return [
         "Solar leads from Meta and Google Ads sit in inboxes, delaying contact time.",
         "Manually entering lead details into CRMs causes data fragmentation.",
         "Sales reps lack pre-qualification details like utility bills during calls."
       ];
-    case "solar-shading":
+    case "solar-contracts":
       return [
-        "Utility bills are manually parsed for 12-month historical usage curves.",
-        "LIDAR shading files and roof models are manually generated from scratch.",
-        "Site assessors make physical trips for shade readings, increasing costs."
-      ];
-    case "solar-permits":
-      return [
-        "Permit packages are manually assembled by combining CAD layouts and structural sheets.",
-        "AHJ submission checklists are verified by hand for each local jurisdiction.",
-        "Correction requests (RFIs) from municipalities sit in team inboxes, delaying approvals."
-      ];
-    case "solar-dispatch":
-      return [
-        "Crew schedules are managed on whiteboard calendars, causing dispatch errors.",
-        "Warehouse inventory for panels, inverters, and racks is checked manually.",
-        "Crew site checklist completions and photo uploads are sent via chat apps."
-      ];
-    case "solar-rebates":
-      return [
-        "State and utility solar rebates are calculated manually from online tables.",
-        "SREC registrations are completed by hand on multiple portal interfaces.",
-        "Incentive claims wait weeks for manual compilation of post-PTO documentation."
+        "EPC contracts are drafted by copying client details from CRM manually.",
+        "Contract revisions require emailing Word documents back and forth.",
+        "Completed contract signatures do not automatically update scheduling queues."
       ];
     case "solar-pto":
       return [
         "Utility interconnection applications are manually filled from project records.",
         "Inspection approval notices must be physically scanned and emailed.",
         "Permission to Operate (PTO) delays extend project cash-flow cycles."
+      ];
+    case "solar-audits":
+      return [
+        "Crew schedules are managed on whiteboard calendars, causing dispatch errors.",
+        "Warehouse inventory for panels, inverters, and racks is checked manually.",
+        "Crew site checklist completions and photo uploads are sent via chat apps."
+      ];
+    case "solar-fees":
+      return [
+        "Utility interconnection fee schedules are verified manually for each jurisdiction.",
+        "Fee payments are processed via checks, causing project schedule delays.",
+        "No central log of fees paid vs accrued across active projects."
+      ];
+    case "solar-rebates":
+      return [
+        "State and utility solar rebates are calculated manually from online tables.",
+        "SREC registrations are completed by hand on multiple portal interfaces.",
+        "Incentive claims wait weeks for manual compilation of post-PTO documentation."
       ];
     default:
       return [
@@ -272,6 +279,7 @@ const getTraditionalBottlenecks = (kpiId: string): string[] => {
 
 const getOpsFlashROI = (kpiId: string): string[] => {
   switch (kpiId) {
+    // Construction
     case "const-winrate":
       return [
         "Instant tracking of RFP win status directly from contract award webhooks.",
@@ -308,13 +316,21 @@ const getOpsFlashROI = (kpiId: string): string[] => {
         "Automatically identifies over/under billings on a rolling daily basis.",
         "Dramatically reduces month-end closing cycles and prevents cash flow shocks."
       ];
-    case "law-inbound":
+
+    // Law
+    case "law-mandates":
       return [
         "Leads from website intake are immediately validated and enriched inside Clio.",
         "Triggers automated client scheduling and sends pre-consultation intake questionnaires.",
         "Reduces average intake response time from hours to under 3 minutes."
       ];
-    case "law-conflict":
+    case "law-retainer":
+      return [
+        "Generates and sends secure trust/retainer payment links automatically upon intake approval.",
+        "Reconciles incoming client retainer payments directly with LawPay/Clio ledgers.",
+        "Accelerates retainer collection, reducing matter activation lag by 4.5 days."
+      ];
+    case "law-conflicts":
       return [
         "Automated background conflict checking triggers instantly upon intake submission.",
         "Scans practice management databases, billing, and CRM for adverse matches.",
@@ -326,95 +342,93 @@ const getOpsFlashROI = (kpiId: string): string[] => {
         "AI-assisted folder categorization and discovery deadline calendar population.",
         "Saves attorneys up to 8 hours per case in indexing and discovery preparation."
       ];
-    case "law-billable":
-      return [
-        "Attorneys record activities directly via integrated matter shortcuts.",
-        "Reconciles calendar entries, email replies, and document updates into billable hours draft.",
-        "Prevents billable leakage, boosting monthly billing accuracy by up to 12%."
-      ];
     case "law-iolta":
       return [
         "Real-time visibility into trust accounts and depleted retainer alerts.",
         "Integrated payment gateways deposit client trust funds into the IOLTA ledger.",
         "Maintains audit compliance with strict automated ledger verification."
       ];
-    case "law-aging":
+    case "law-hours":
       return [
-        "Dunning automation schedules reminders for outstanding bills.",
-        "Offers direct checkout links inside email notifications.",
-        "Decreases average AR aging cycles from 45 days to 14 days."
+        "Attorneys record activities directly via integrated matter shortcuts.",
+        "Reconciles calendar entries, email replies, and document updates into billable hours draft.",
+        "Prevents billable leakage, boosting monthly billing accuracy by up to 12%."
       ];
-    case "arch-zoning":
+
+    // Architecture
+    case "arch-approvals":
       return [
-        "Pre-populates site zoning constraints and parcel dimensions directly into feasibility files.",
-        "Triggers municipal zoning change alerts for active project coordinates.",
-        "Cuts preliminary architectural site analysis times by 80%."
+        "Centralized client design hub tracks drawing feedback and schematic versions.",
+        "Sign-offs are digitally captured and automatically advance the project to design development.",
+        "Speeds up schematic design approval cycles by up to 30%."
       ];
-    case "arch-intake":
+    case "arch-leads":
       return [
         "Client design portals collect inspiration, project goals, and site imagery in one place.",
         "Synchronizes pre-design details directly into CAD and modeling files.",
         "Prevents misaligned project scopes and establishes clear project baselines."
       ];
-    case "arch-review":
+    case "arch-permits":
       return [
-        "Interactive review portals allow clients to mark comments directly on layout PDFs.",
-        "Revisions and approvals are digitally tracked and logged, preventing scope disputes.",
-        "Reduces layout review loops from weeks to days."
+        "Pre-populates site zoning constraints and parcel dimensions directly into feasibility files.",
+        "Triggers municipal zoning change alerts for active project coordinates.",
+        "Cuts preliminary architectural site analysis times by 80%."
       ];
-    case "arch-contractors":
+    case "arch-audits":
       return [
-        "Submittals and RFIs are received and routed to drafting teams in real-time.",
-        "Maintains single version of truth for all drawings and site modifications.",
-        "Prevents field errors by ensuring active builders work off the latest revisions."
+        "Field survey application maps photos and voice notes directly to CAD drawings.",
+        "Autogenerates site audit reports and shares them with project stakeholders instantly.",
+        "Reduces site audit documentation time from 4 hours to 15 minutes."
       ];
-    case "arch-recovery":
-      return [
-        "Reimbursable expenses and plotter logs are automatically captured and tagged.",
-        "Aggregates project expenditures directly into monthly client billing drafts.",
-        "Stops leakage on reimbursable overhead, recovering thousands of dollars per project."
-      ];
-    case "arch-billing":
+    case "arch-payments":
       return [
         "Real-time tracking of team hours burned against design milestone caps.",
         "Drafts hourly and milestone progress invoices automatically.",
         "Allows management to track budget burn-down rates on demand."
       ];
-    case "solar-leads":
+    case "arch-recovery":
+      return [
+        "Checks purchase invoice details against contract specs and highlights variance lines.",
+        "Auto-drafts cost recovery claims and routes them to material suppliers.",
+        "Protects architecture project margins against supplier-driven material cost inflation."
+      ];
+
+    // Solar
+    case "solar-offset":
       return [
         "Leads from advertising campaigns are instantly pushed to sales queues.",
         "Auto-enriches lead profiles with public property records and utility details.",
         "Boosts lead-to-appointment conversion rate by up to 35%."
       ];
-    case "solar-shading":
+    case "solar-contracts":
       return [
-        "Extracts energy usage curves from utility bill PDFs with automated OCR.",
-        "Runs LiDAR shade analysis and generates initial roof model layouts instantly.",
-        "Reduces pre-proposal design time from hours to under 10 minutes."
-      ];
-    case "solar-permits":
-      return [
-        "Auto-compiles complete engineering and permit packages for submission.",
-        "Validates local AHJ compliance requirements to minimize rejection risks.",
-        "Accelerates permit approval timelines by up to 40%."
-      ];
-    case "solar-dispatch":
-      return [
-        "Optimizes crew dispatch coordinates and routes based on calendar requirements.",
-        "Checks warehouse inventories and reserves solar hardware for scheduled installs.",
-        "Provides crews with interactive site installation and checklist verification apps."
-      ];
-    case "solar-rebates":
-      return [
-        "Automated utility incentive and state solar rebate calculation.",
-        "Files SREC portal registrations directly using project installation details.",
-        "Saves administrative hours while accelerating payback periods for clients."
+        "Autogenerates EPC contracts pre-populated with design specs and CRM fields.",
+        "Enables clients to review and sign contracts inside the client hub.",
+        "Synchronizes signature webhooks to immediately dispatch the project's engineering queue."
       ];
     case "solar-pto":
       return [
         "Pushes completed inspections directly to utility interconnection queues.",
         "Utility approvals automatically trigger solar array activation workflows.",
         "Decreases time-to-energize from weeks to days, freeing up project cash."
+      ];
+    case "solar-audits":
+      return [
+        "Optimizes crew dispatch coordinates and routes based on calendar requirements.",
+        "Checks warehouse inventories and reserves solar hardware for scheduled installs.",
+        "Provides crews with interactive site installation and checklist verification apps."
+      ];
+    case "solar-fees":
+      return [
+        "Pulls interconnection fee structures from utility databases automatically.",
+        "Triggers digital fee payment routing from project escrow to utility portals.",
+        "Eliminates administrative paper checks and billing bottlenecks, saving 6 days per project."
+      ];
+    case "solar-rebates":
+      return [
+        "Automated utility incentive and state solar rebate calculation.",
+        "Files SREC portal registrations directly using project installation details.",
+        "Saves administrative hours while accelerating payback periods for clients."
       ];
     default:
       return [
