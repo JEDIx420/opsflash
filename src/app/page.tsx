@@ -63,11 +63,374 @@ interface VerticalData {
 
 const COLORS = ["#2563eb", "#6366f1", "#10b981", "#f59e0b", "#ec4899"];
 
+const getTabLogos = (tab: Tab, industry: Vertical): { name: string; src: string }[] => {
+  if (tab === "sales") {
+    return [
+      { name: "Google Analytics", src: "/logos/google_analytics.png" },
+      { name: "Google Ads", src: "/logos/google_ads.png" },
+      { name: "Meta Ads", src: "/logos/meta.png" },
+      { name: "HubSpot", src: "/logos/hubspot.png" }
+    ];
+  } else if (tab === "ops") {
+    switch (industry) {
+      case "construction":
+        return [
+          { name: "Procore", src: "/logos/procore.png" },
+          { name: "Fieldwire", src: "/logos/fieldwire.png" },
+          { name: "STACK", src: "/logos/stack.png" }
+        ];
+      case "law":
+        return [
+          { name: "Clio", src: "/logos/clio.png" },
+          { name: "NetDocuments", src: "/logos/netdocuments.png" }
+        ];
+      case "architecture":
+        return [
+          { name: "Buildertrend", src: "/logos/buildertrend.png" },
+          { name: "Houzz Pro", src: "/logos/houzz.png" }
+        ];
+      case "solar":
+        return [
+          { name: "Aurora Solar", src: "/logos/aurorasolar.png" },
+          { name: "Salesforce CRM", src: "/logos/salesforce.png" }
+        ];
+      default:
+        return [];
+    }
+  } else {
+    // finance tab
+    if (industry === "law") {
+      return [
+        { name: "QuickBooks Online", src: "/logos/quickbooks.png" },
+        { name: "LawPay", src: "/logos/lawpay.png" },
+        { name: "Stripe", src: "/logos/stripe.png" }
+      ];
+    } else {
+      return [
+        { name: "QuickBooks Online", src: "/logos/quickbooks.png" },
+        { name: "Sage", src: "/logos/sage.png" },
+        { name: "Stripe", src: "/logos/stripe.png" }
+      ];
+    }
+  }
+};
+
+const getTraditionalBottlenecks = (kpiId: string): string[] => {
+  switch (kpiId) {
+    case "const-winrate":
+      return [
+        "Estimators manually track bid invites in scattered spreadsheets.",
+        "Award letters sit in project manager email folders, delaying analysis.",
+        "Unable to calculate real-time win rates to adjust bidding margins."
+      ];
+    case "const-volume":
+      return [
+        "Inbound project specification PDFs are parsed manually for line items.",
+        "Estimating queue is updated by hand, leading to double-booking of resources.",
+        "Lack of visibility into bid volume pipeline blocks materials procurement planning."
+      ];
+    case "const-changeorders":
+      return [
+        "Field crews perform change-order work on verbal agreements.",
+        "Paper forms wait days in the truck before being typed into PM software.",
+        "Back-office billings lag, causing unbilled work and significant margin drift."
+      ];
+    case "const-milestones":
+      return [
+        "Superintendents spend hours compiling daily reports from site logs.",
+        "Progress photo uploads require manual organization and email threads.",
+        "Executives lack real-time visibility into project schedule health."
+      ];
+    case "const-retainage":
+      return [
+        "Retainage terms are verified manually from static PDF contracts.",
+        "Calculations of WIP minus retainage are done manually on monthly invoices.",
+        "Unbilled retainage sits in outstanding accounts for months post-completion."
+      ];
+    case "const-wip":
+      return [
+        "WIP worksheets are compiled manually by copying data from accounting system.",
+        "Under-billings and over-billings are identified weeks after the close of the month.",
+        "No early warning systems for project cost overruns."
+      ];
+    case "law-inbound":
+      return [
+        "Intake coordinators copy consultation details from website forms to Clio.",
+        "Conflict checks require manually searching old client folders and databases.",
+        "No automated follow-up, causing potential clients to choose other firms."
+      ];
+    case "law-conflict":
+      return [
+        "Checking database conflicts is delayed by staff bottlenecks.",
+        "No central search query across marketing, billing, and matter platforms.",
+        "Accidental intake of adverse parties results in ethics violations and disqualification."
+      ];
+    case "law-discovery":
+      return [
+        "Documents received from opposing counsel are manually sorted into subfolders.",
+        "Review deadlines are kept on personal calendar invites rather than centralized matter files.",
+        "Attorneys waste hours searching for key exhibits in unindexed document repositories."
+      ];
+    case "law-billable":
+      return [
+        "Attorneys keep track of hours on scratchpads, leading to missed billing entries.",
+        "Manual time reconciliation at the end of the month delays invoice generation.",
+        "Partners lack visibility into active matter utilization and billing efficiency."
+      ];
+    case "law-iolta":
+      return [
+        "Trust funds (IOLTA) must be manually reconciled with billing ledger in Clio.",
+        "Retainer depletion alerts are calculated manually, leading to work without active trust balances.",
+        "Manual invoice creation for trust disbursements takes hours of bookkeeping time."
+      ];
+    case "law-aging":
+      return [
+        "AR reports are run manually, with collections outreach done ad-hoc.",
+        "Outstanding invoice reminders are sent by hand, delaying collection cycles.",
+        "Lack of real-time cash flow visibility hampers partner distribution decisions."
+      ];
+    case "arch-zoning":
+      return [
+        "Zoning bylaws and parcel constraints are compiled manually from GIS databases.",
+        "Ordinance updates are tracked by checking municipal websites weekly.",
+        "Feasibility studies require manual layout checks, delaying site selection."
+      ];
+    case "arch-intake":
+      return [
+        "Prospect site ideas and inspiration links are stored in loose emails and texts.",
+        "Initial client budget details are kept separate from project design models.",
+        "Pre-design checklists require manual verification and email follow-ups."
+      ];
+    case "arch-review":
+      return [
+        "Design review markup cycles are managed via PDF attachments and emails.",
+        "Client approvals are not timestamped or centralized, leading to revision disputes.",
+        "Renderings and drawings are manually exported and shared via third-party storage."
+      ];
+    case "arch-contractors":
+      return [
+        "RFI logs are maintained in spreadsheet formats, causing delayed field answers.",
+        "Submittals and product specifications are reviewed via email threads.",
+        "Lack of single system results in contractors building off outdated revisions."
+      ];
+    case "arch-recovery":
+      return [
+        "Plotter, printing, and modeling costs are manually recorded on paper sheets.",
+        "Reimbursable project expenses are reconciled with invoice sheets at month-end.",
+        "Unbilled reimbursables go unrecovered, directly impacting firm margins."
+      ];
+    case "arch-billing":
+      return [
+        "Drafting hours are manually aggregated against design fee phases.",
+        "Hourly progress invoices are created manually, leading to invoicing errors.",
+        "Lack of real-time fee-to-burn tracking results in unexpected project overruns."
+      ];
+    case "solar-leads":
+      return [
+        "Solar leads from Meta and Google Ads sit in inboxes, delaying contact time.",
+        "Manually entering lead details into CRMs causes data fragmentation.",
+        "Sales reps lack pre-qualification details like utility bills during calls."
+      ];
+    case "solar-shading":
+      return [
+        "Utility bills are manually parsed for 12-month historical usage curves.",
+        "LIDAR shading files and roof models are manually generated from scratch.",
+        "Site assessors make physical trips for shade readings, increasing costs."
+      ];
+    case "solar-permits":
+      return [
+        "Permit packages are manually assembled by combining CAD layouts and structural sheets.",
+        "AHJ submission checklists are verified by hand for each local jurisdiction.",
+        "Correction requests (RFIs) from municipalities sit in team inboxes, delaying approvals."
+      ];
+    case "solar-dispatch":
+      return [
+        "Crew schedules are managed on whiteboard calendars, causing dispatch errors.",
+        "Warehouse inventory for panels, inverters, and racks is checked manually.",
+        "Crew site checklist completions and photo uploads are sent via chat apps."
+      ];
+    case "solar-rebates":
+      return [
+        "State and utility solar rebates are calculated manually from online tables.",
+        "SREC registrations are completed by hand on multiple portal interfaces.",
+        "Incentive claims wait weeks for manual compilation of post-PTO documentation."
+      ];
+    case "solar-pto":
+      return [
+        "Utility interconnection applications are manually filled from project records.",
+        "Inspection approval notices must be physically scanned and emailed.",
+        "Permission to Operate (PTO) delays extend project cash-flow cycles."
+      ];
+    default:
+      return [
+        "Information is tracked manually in decentralized databases.",
+        "Data silos cause long communication lags and operational inefficiencies.",
+        "Manual reconciliation requires hours of administrative work."
+      ];
+  }
+};
+
+const getOpsFlashROI = (kpiId: string): string[] => {
+  switch (kpiId) {
+    case "const-winrate":
+      return [
+        "Instant tracking of RFP win status directly from contract award webhooks.",
+        "Centralized estimating database evaluates bidding margin success rates automatically.",
+        "Empowers management to bid with 15% higher accuracy."
+      ];
+    case "const-volume":
+      return [
+        "Automated extraction of specification scope items from uploaded blueprints.",
+        "Estimating logs auto-assign incoming bids to estimators, removing schedule conflicts.",
+        "Accelerates bid preparation cycles from days to under 4 hours."
+      ];
+    case "const-changeorders":
+      return [
+        "Instant field-to-office change order routing with digital supervisor signing.",
+        "Back-office PM systems receive cost impact logs in real-time, preventing unapproved work.",
+        "Protects project profitability by avoiding unauthorized field work delays."
+      ];
+    case "const-milestones":
+      return [
+        "Site updates automatically update target milestone progress bars.",
+        "Photo proof upload processes auto-tag records to corresponding daily schedules.",
+        "Eliminates 3 hours per day of administrative manual reporting."
+      ];
+    case "const-retainage":
+      return [
+        "Automation layer checks retainage terms and computes withholdings per invoice phase.",
+        "Tracks outstanding retainage and triggers release applications automatically on project completion.",
+        "Improves average collection time for retainage from 90 days to under 30 days."
+      ];
+    case "const-wip":
+      return [
+        "Bidirectional sync between accounting ledgers and project progress metrics.",
+        "Automatically identifies over/under billings on a rolling daily basis.",
+        "Dramatically reduces month-end closing cycles and prevents cash flow shocks."
+      ];
+    case "law-inbound":
+      return [
+        "Leads from website intake are immediately validated and enriched inside Clio.",
+        "Triggers automated client scheduling and sends pre-consultation intake questionnaires.",
+        "Reduces average intake response time from hours to under 3 minutes."
+      ];
+    case "law-conflict":
+      return [
+        "Automated background conflict checking triggers instantly upon intake submission.",
+        "Scans practice management databases, billing, and CRM for adverse matches.",
+        "Secures onboarding compliance and protects the firm from conflict-of-interest risks."
+      ];
+    case "law-discovery":
+      return [
+        "Scans and uploads files directly into case files with OCR indexing.",
+        "AI-assisted folder categorization and discovery deadline calendar population.",
+        "Saves attorneys up to 8 hours per case in indexing and discovery preparation."
+      ];
+    case "law-billable":
+      return [
+        "Attorneys record activities directly via integrated matter shortcuts.",
+        "Reconciles calendar entries, email replies, and document updates into billable hours draft.",
+        "Prevents billable leakage, boosting monthly billing accuracy by up to 12%."
+      ];
+    case "law-iolta":
+      return [
+        "Real-time visibility into trust accounts and depleted retainer alerts.",
+        "Integrated payment gateways deposit client trust funds into the IOLTA ledger.",
+        "Maintains audit compliance with strict automated ledger verification."
+      ];
+    case "law-aging":
+      return [
+        "Dunning automation schedules reminders for outstanding bills.",
+        "Offers direct checkout links inside email notifications.",
+        "Decreases average AR aging cycles from 45 days to 14 days."
+      ];
+    case "arch-zoning":
+      return [
+        "Pre-populates site zoning constraints and parcel dimensions directly into feasibility files.",
+        "Triggers municipal zoning change alerts for active project coordinates.",
+        "Cuts preliminary architectural site analysis times by 80%."
+      ];
+    case "arch-intake":
+      return [
+        "Client design portals collect inspiration, project goals, and site imagery in one place.",
+        "Synchronizes pre-design details directly into CAD and modeling files.",
+        "Prevents misaligned project scopes and establishes clear project baselines."
+      ];
+    case "arch-review":
+      return [
+        "Interactive review portals allow clients to mark comments directly on layout PDFs.",
+        "Revisions and approvals are digitally tracked and logged, preventing scope disputes.",
+        "Reduces layout review loops from weeks to days."
+      ];
+    case "arch-contractors":
+      return [
+        "Submittals and RFIs are received and routed to drafting teams in real-time.",
+        "Maintains single version of truth for all drawings and site modifications.",
+        "Prevents field errors by ensuring active builders work off the latest revisions."
+      ];
+    case "arch-recovery":
+      return [
+        "Reimbursable expenses and plotter logs are automatically captured and tagged.",
+        "Aggregates project expenditures directly into monthly client billing drafts.",
+        "Stops leakage on reimbursable overhead, recovering thousands of dollars per project."
+      ];
+    case "arch-billing":
+      return [
+        "Real-time tracking of team hours burned against design milestone caps.",
+        "Drafts hourly and milestone progress invoices automatically.",
+        "Allows management to track budget burn-down rates on demand."
+      ];
+    case "solar-leads":
+      return [
+        "Leads from advertising campaigns are instantly pushed to sales queues.",
+        "Auto-enriches lead profiles with public property records and utility details.",
+        "Boosts lead-to-appointment conversion rate by up to 35%."
+      ];
+    case "solar-shading":
+      return [
+        "Extracts energy usage curves from utility bill PDFs with automated OCR.",
+        "Runs LiDAR shade analysis and generates initial roof model layouts instantly.",
+        "Reduces pre-proposal design time from hours to under 10 minutes."
+      ];
+    case "solar-permits":
+      return [
+        "Auto-compiles complete engineering and permit packages for submission.",
+        "Validates local AHJ compliance requirements to minimize rejection risks.",
+        "Accelerates permit approval timelines by up to 40%."
+      ];
+    case "solar-dispatch":
+      return [
+        "Optimizes crew dispatch coordinates and routes based on calendar requirements.",
+        "Checks warehouse inventories and reserves solar hardware for scheduled installs.",
+        "Provides crews with interactive site installation and checklist verification apps."
+      ];
+    case "solar-rebates":
+      return [
+        "Automated utility incentive and state solar rebate calculation.",
+        "Files SREC portal registrations directly using project installation details.",
+        "Saves administrative hours while accelerating payback periods for clients."
+      ];
+    case "solar-pto":
+      return [
+        "Pushes completed inspections directly to utility interconnection queues.",
+        "Utility approvals automatically trigger solar array activation workflows.",
+        "Decreases time-to-energize from weeks to days, freeing up project cash."
+      ];
+    default:
+      return [
+        "Automatic bidirectional synchronization between native operations applications.",
+        "Removes data fragmentation and administrative bottlenecks.",
+        "Saves hours of overhead work per project weekly."
+      ];
+  }
+};
+
 export default function OverhauledDashboard() {
   const [view, setView] = useState<View>("welcome");
   const [selectedIndustry, setSelectedIndustry] = useState<Vertical>("construction");
   const [activeTab, setActiveTab] = useState<Tab>("sales");
   const [activeModalMetric, setActiveModalMetric] = useState<KPIDetail | null>(null);
+  const [showToast, setShowToast] = useState(false);
   
   // Loading screen text cycle states
   const [loadingText, setLoadingText] = useState("Authenticating Integrations...");
@@ -91,6 +454,7 @@ export default function OverhauledDashboard() {
     setSelectedIndustry(vertical);
     setLeadIndustry(vertical); // Pre-populate form
     setActiveTab("sales"); // Reset tab
+    setShowToast(false);
     setView("loading");
   };
 
@@ -121,6 +485,19 @@ export default function OverhauledDashboard() {
     }
   }, [view]);
 
+  // Trigger Toast 1 second after dashboard loads
+  useEffect(() => {
+    if (view === "dashboard") {
+      const timer = setTimeout(() => {
+        setShowToast(true);
+      }, 1000);
+      return () => {
+        clearTimeout(timer);
+        setShowToast(false);
+      };
+    }
+  }, [view]);
+
   // Reset form
   const handleReset = () => {
     setView("welcome");
@@ -128,6 +505,7 @@ export default function OverhauledDashboard() {
     setFullName("");
     setEmail("");
     setCompany("");
+    setShowToast(false);
   };
 
   // Submit Lead
@@ -1036,26 +1414,6 @@ export default function OverhauledDashboard() {
                     Real-time operational dashboard with integrated tools.
                   </p>
                 </div>
-                
-                {/* Vertical Switcher Tabs */}
-                <div className="flex flex-wrap gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
-                  {(Object.keys(dataMatrix) as Vertical[]).map((v) => (
-                    <button
-                      key={v}
-                      onClick={() => handleSelectIndustry(v)}
-                      className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
-                        selectedIndustry === v 
-                          ? "bg-white text-blue-600 shadow-xs" 
-                          : "text-slate-600 hover:text-slate-950"
-                      }`}
-                    >
-                      {v === "construction" && "Construction"}
-                      {v === "law" && "Law"}
-                      {v === "architecture" && "Architecture"}
-                      {v === "solar" && "Solar"}
-                    </button>
-                  ))}
-                </div>
               </div>
 
               {/* Integrations Ribbon */}
@@ -1064,14 +1422,26 @@ export default function OverhauledDashboard() {
                   Connected Platforms
                 </span>
                 <div className="h-px w-full bg-slate-200 sm:w-px sm:h-5 hidden sm:block"></div>
-                <div className="flex flex-wrap gap-2 justify-center sm:justify-start">
-                  {activeData.integrations.map((sys) => (
-                    <span
-                      key={sys}
-                      className="px-3 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-3xs"
+                <div className="flex flex-wrap gap-2.5 justify-center sm:justify-start items-center">
+                  {getTabLogos(activeTab, selectedIndustry).map((sys) => (
+                    <div 
+                      key={sys.src}
+                      className="flex items-center gap-2 bg-white border border-slate-200 px-3 py-1.5 rounded-lg shadow-3xs hover:border-slate-300 transition-colors"
+                      title={sys.name}
                     >
-                      {sys}
-                    </span>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={sys.src}
+                        alt={sys.name}
+                        className="h-5 w-auto object-contain grayscale hover:grayscale-0 transition-all opacity-70 hover:opacity-100 cursor-help"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                      <span className="text-xs font-semibold text-slate-700 select-none">
+                        {sys.name}
+                      </span>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -1263,7 +1633,7 @@ export default function OverhauledDashboard() {
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full shadow-2xl p-6 relative overflow-hidden z-10 flex flex-col gap-5 max-h-[90vh] overflow-y-auto"
+              className="bg-white border border-slate-200 rounded-2xl max-w-3xl w-full shadow-2xl p-6 relative overflow-hidden z-10 flex flex-col gap-5 max-h-[90vh] overflow-y-auto"
             >
               {/* Close Button */}
               <button
@@ -1276,7 +1646,7 @@ export default function OverhauledDashboard() {
 
               <div>
                 <span className="text-[9px] font-bold text-blue-600 uppercase tracking-widest block bg-blue-50 px-2 py-0.5 rounded w-max">
-                  ROI & Data Routing
+                  ROI & Operational Analysis
                 </span>
                 <h2 className="text-xl font-black tracking-tight text-slate-900 mt-2">
                   {activeModalMetric.name}
@@ -1286,51 +1656,71 @@ export default function OverhauledDashboard() {
                 </div>
               </div>
 
-              {/* Focused ROI / Trend Graph */}
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
-                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mb-3">
-                  Projected 6-Month System Efficiency Gain (ROI)
-                </span>
-                {mounted && (
-                  <ResponsiveContainer width="100%" height={140}>
-                    <LineChart data={activeModalMetric.chartData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                      <XAxis dataKey="name" stroke="#94a3b8" fontSize={9} />
-                      <YAxis stroke="#94a3b8" fontSize={9} />
-                      <Tooltip formatter={(v) => [`+${v}%`, 'Efficiency Boost']} />
-                      <Line type="monotone" dataKey="value" stroke="#2563eb" strokeWidth={2} dot={{ r: 4 }} activeDot={{ r: 6 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
-                )}
-              </div>
-
-              <div className="space-y-4">
-                <div>
-                  <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">
-                    Information Capture Process
-                  </span>
-                  <p className="text-xs text-slate-700 mt-1 leading-relaxed">
-                    {activeModalMetric.capture}
-                  </p>
+              {/* Side-by-Side Problems vs. ROI Comparison */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+                
+                {/* Left Column: Traditional Bottlenecks */}
+                <div className="bg-red-50/50 border border-red-100/60 rounded-xl p-5 space-y-3 flex flex-col">
+                  <h3 className="text-sm font-bold text-red-800 flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
+                    Traditional Bottlenecks
+                  </h3>
+                  <div className="flex-1">
+                    <ul className="space-y-2.5">
+                      {getTraditionalBottlenecks(activeModalMetric.id).map((point, idx) => (
+                        <li key={idx} className="text-xs text-red-700/90 leading-relaxed flex items-start gap-2">
+                          <span className="text-red-400 select-none mt-0.5 shrink-0">✕</span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="pt-2 border-t border-red-100/40">
+                    <span className="text-[10px] text-red-500 font-bold uppercase tracking-wider block">
+                      Information Capture
+                    </span>
+                    <p className="text-[11px] text-red-600/80 mt-0.5 leading-relaxed">
+                      {activeModalMetric.capture}
+                    </p>
+                  </div>
                 </div>
 
-                <div>
-                  <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">
-                    Platform Interconnection & Routing
-                  </span>
-                  <p className="text-xs text-slate-700 mt-1 leading-relaxed">
-                    {activeModalMetric.routing}
-                  </p>
+                {/* Right Column: The OpsFlash ROI */}
+                <div className="bg-blue-50/50 border border-blue-100/60 rounded-xl p-5 space-y-3 flex flex-col">
+                  <h3 className="text-sm font-bold text-blue-800 flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-blue-500 shrink-0"></span>
+                    The OpsFlash ROI
+                  </h3>
+                  <div className="flex-1">
+                    <ul className="space-y-2.5">
+                      {getOpsFlashROI(activeModalMetric.id).map((point, idx) => (
+                        <li key={idx} className="text-xs text-blue-700/90 leading-relaxed flex items-start gap-2">
+                          <span className="text-blue-500 select-none mt-0.5 shrink-0">✓</span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="pt-2 border-t border-blue-100/40 space-y-2">
+                    <div>
+                      <span className="text-[10px] text-blue-500 font-bold uppercase tracking-wider block">
+                        Platform Integration & Routing
+                      </span>
+                      <p className="text-[11px] text-blue-700/80 mt-0.5 leading-relaxed">
+                        {activeModalMetric.routing}
+                      </p>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-blue-500 font-bold uppercase tracking-wider block">
+                        Target Business Benefits
+                      </span>
+                      <p className="text-[11px] text-blue-700/80 mt-0.5 leading-relaxed">
+                        {activeModalMetric.benefits}
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
-                <div>
-                  <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">
-                    Target Business Benefits
-                  </span>
-                  <p className="text-xs text-slate-700 mt-1 leading-relaxed">
-                    {activeModalMetric.benefits}
-                  </p>
-                </div>
               </div>
 
               {/* Bottom close CTA */}
@@ -1338,11 +1728,38 @@ export default function OverhauledDashboard() {
                 onClick={() => setActiveModalMetric(null)}
                 className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-3 rounded-lg transition-colors cursor-pointer mt-2"
               >
-                Close Insights
+                Close Analysis
               </button>
-
             </motion.div>
           </div>
+        )}
+      </AnimatePresence>
+
+      {/* Toast Notification */}
+      <AnimatePresence>
+        {showToast && (
+          <motion.div
+            initial={{ opacity: 0, y: 50, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            className="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-white border border-slate-200 rounded-xl shadow-xl p-4 flex gap-3"
+          >
+            <div className="h-8 w-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm shrink-0">
+              ℹ
+            </div>
+            <div className="flex-1 space-y-1">
+              <h4 className="text-xs font-bold text-slate-900">Dashboard Initialized</h4>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                Note: This is a representative layout displaying typical industry KPIs. OpsFlash engineers custom dashboards tailored to your exact operational requirements.
+              </p>
+            </div>
+            <button
+              onClick={() => setShowToast(false)}
+              className="text-slate-400 hover:text-slate-950 font-bold text-xs p-1 h-fit hover:bg-slate-100 rounded cursor-pointer"
+            >
+              ✕
+            </button>
+          </motion.div>
         )}
       </AnimatePresence>
 
