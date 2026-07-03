@@ -23,13 +23,11 @@ import {
 } from "recharts";
 import {
   Building2,
-  Scale,
-  Compass,
   Sun,
   ChevronRight
 } from "lucide-react";
 
-type Vertical = "construction" | "law" | "architecture" | "solar";
+type Vertical = "construction" | "solar";
 type View = "welcome" | "loading" | "dashboard" | "contact";
 type Tab = "sales" | "ops" | "finance";
 
@@ -79,16 +77,6 @@ const getTabLogos = (tab: Tab, industry: Vertical): { name: string; src: string 
           { name: "Fieldwire", src: "/logos/fieldwire.png" },
           { name: "STACK", src: "/logos/stack.png" }
         ];
-      case "law":
-        return [
-          { name: "Clio", src: "/logos/clio.png" },
-          { name: "NetDocuments", src: "/logos/netdocuments.png" }
-        ];
-      case "architecture":
-        return [
-          { name: "Buildertrend", src: "/logos/buildertrend.png" },
-          { name: "Houzz Pro", src: "/logos/houzz.png" }
-        ];
       case "solar":
         return [
           { name: "Aurora Solar", src: "/logos/aurorasolar.png" },
@@ -99,19 +87,11 @@ const getTabLogos = (tab: Tab, industry: Vertical): { name: string; src: string 
     }
   } else {
     // finance tab
-    if (industry === "law") {
-      return [
-        { name: "QuickBooks Online", src: "/logos/quickbooks.png" },
-        { name: "LawPay", src: "/logos/lawpay.png" },
-        { name: "Stripe", src: "/logos/stripe.png" }
-      ];
-    } else {
-      return [
-        { name: "QuickBooks Online", src: "/logos/quickbooks.png" },
-        { name: "Sage", src: "/logos/sage.png" },
-        { name: "Stripe", src: "/logos/stripe.png" }
-      ];
-    }
+    return [
+      { name: "QuickBooks Online", src: "/logos/quickbooks.png" },
+      { name: "Sage", src: "/logos/sage.png" },
+      { name: "Stripe", src: "/logos/stripe.png" }
+    ];
   }
 };
 
@@ -153,82 +133,6 @@ const getTraditionalBottlenecks = (kpiId: string): string[] => {
         "WIP worksheets are compiled manually by copying data from accounting system.",
         "Under-billings and over-billings are identified weeks after the close of the month.",
         "No early warning systems for project cost overruns."
-      ];
-
-    // Law
-    case "law-mandates":
-      return [
-        "Intake coordinators copy consultation details from website forms to Clio.",
-        "Conflict checks require manually searching old client folders and databases.",
-        "No automated follow-up, causing potential clients to choose other firms."
-      ];
-    case "law-retainer":
-      return [
-        "Outstanding retainer requests are tracked on manual sheets and followed up ad-hoc.",
-        "Retainer payments are verified by bank log checks, causing reconciliation delays.",
-        "New client onboarding waits for retainer clearance, losing momentum."
-      ];
-    case "law-conflicts":
-      return [
-        "Checking database conflicts is delayed by staff bottlenecks.",
-        "No central search query across marketing, billing, and matter platforms.",
-        "Accidental intake of adverse parties results in ethics violations and disqualification."
-      ];
-    case "law-discovery":
-      return [
-        "Documents received from opposing counsel are manually sorted into subfolders.",
-        "Review deadlines are kept on personal calendar invites rather than centralized matter files.",
-        "Attorneys waste hours searching for key exhibits in unindexed document repositories."
-      ];
-    case "law-iolta":
-      return [
-        "Trust funds (IOLTA) must be manually reconciled with billing ledger in Clio.",
-        "Retainer depletion alerts are calculated manually, leading to work without active trust balances.",
-        "Manual invoice creation for trust disbursements takes hours of bookkeeping time."
-      ];
-    case "law-hours":
-      return [
-        "Attorneys keep track of hours on scratchpads, leading to missed billing entries.",
-        "Manual time reconciliation at the end of the month delays invoice generation.",
-        "Partners lack visibility into active matter utilization and billing efficiency."
-      ];
-
-    // Architecture
-    case "arch-approvals":
-      return [
-        "Client feedback on schematic design sheets is scattered across email threads.",
-        "Revision requests are transcribed manually into architect task logs.",
-        "Schematic design phases drag on without structured client sign-offs."
-      ];
-    case "arch-leads":
-      return [
-        "Architectural leads from design portals sit in email inboxes with slow response times.",
-        "Budget and feasibility requirements are not collected during intake calls.",
-        "Lead records are not synced with design proposals, causing loss of context."
-      ];
-    case "arch-permits":
-      return [
-        "Zoning bylaws and parcel constraints are compiled manually from GIS databases.",
-        "Ordinance updates are tracked by checking municipal websites weekly.",
-        "Feasibility studies require manual layout checks, delaying site selection."
-      ];
-    case "arch-audits":
-      return [
-        "Architects manually transcribe site inspection notes and photos into field reports.",
-        "Discrepancies between physical site and plans are emailed ad-hoc to engineers.",
-        "Site report generation lags by days, delaying critical foundation approvals."
-      ];
-    case "arch-payments":
-      return [
-        "Drafting hours are manually aggregated against design fee phases.",
-        "Hourly progress invoices are created manually, leading to invoicing errors.",
-        "Lack of real-time fee-to-burn tracking results in unexpected project overruns."
-      ];
-    case "arch-recovery":
-      return [
-        "Material variance costs are verified manually by comparing purchase orders against specs.",
-        "Cost recovery claims lag by weeks, letting variance terms expire.",
-        "No automated log of material substitution requests and manufacturer quotes."
       ];
 
     // Solar
@@ -315,82 +219,6 @@ const getOpsFlashROI = (kpiId: string): string[] => {
         "Bidirectional sync between accounting ledgers and project progress metrics.",
         "Automatically identifies over/under billings on a rolling daily basis.",
         "Dramatically reduces month-end closing cycles and prevents cash flow shocks."
-      ];
-
-    // Law
-    case "law-mandates":
-      return [
-        "Leads from website intake are immediately validated and enriched inside Clio.",
-        "Triggers automated client scheduling and sends pre-consultation intake questionnaires.",
-        "Reduces average intake response time from hours to under 3 minutes."
-      ];
-    case "law-retainer":
-      return [
-        "Generates and sends secure trust/retainer payment links automatically upon intake approval.",
-        "Reconciles incoming client retainer payments directly with LawPay/Clio ledgers.",
-        "Accelerates retainer collection, reducing matter activation lag by 4.5 days."
-      ];
-    case "law-conflicts":
-      return [
-        "Automated background conflict checking triggers instantly upon intake submission.",
-        "Scans practice management databases, billing, and CRM for adverse matches.",
-        "Secures onboarding compliance and protects the firm from conflict-of-interest risks."
-      ];
-    case "law-discovery":
-      return [
-        "Scans and uploads files directly into case files with OCR indexing.",
-        "AI-assisted folder categorization and discovery deadline calendar population.",
-        "Saves attorneys up to 8 hours per case in indexing and discovery preparation."
-      ];
-    case "law-iolta":
-      return [
-        "Real-time visibility into trust accounts and depleted retainer alerts.",
-        "Integrated payment gateways deposit client trust funds into the IOLTA ledger.",
-        "Maintains audit compliance with strict automated ledger verification."
-      ];
-    case "law-hours":
-      return [
-        "Attorneys record activities directly via integrated matter shortcuts.",
-        "Reconciles calendar entries, email replies, and document updates into billable hours draft.",
-        "Prevents billable leakage, boosting monthly billing accuracy by up to 12%."
-      ];
-
-    // Architecture
-    case "arch-approvals":
-      return [
-        "Centralized client design hub tracks drawing feedback and schematic versions.",
-        "Sign-offs are digitally captured and automatically advance the project to design development.",
-        "Speeds up schematic design approval cycles by up to 30%."
-      ];
-    case "arch-leads":
-      return [
-        "Client design portals collect inspiration, project goals, and site imagery in one place.",
-        "Synchronizes pre-design details directly into CAD and modeling files.",
-        "Prevents misaligned project scopes and establishes clear project baselines."
-      ];
-    case "arch-permits":
-      return [
-        "Pre-populates site zoning constraints and parcel dimensions directly into feasibility files.",
-        "Triggers municipal zoning change alerts for active project coordinates.",
-        "Cuts preliminary architectural site analysis times by 80%."
-      ];
-    case "arch-audits":
-      return [
-        "Field survey application maps photos and voice notes directly to CAD drawings.",
-        "Autogenerates site audit reports and shares them with project stakeholders instantly.",
-        "Reduces site audit documentation time from 4 hours to 15 minutes."
-      ];
-    case "arch-payments":
-      return [
-        "Real-time tracking of team hours burned against design milestone caps.",
-        "Drafts hourly and milestone progress invoices automatically.",
-        "Allows management to track budget burn-down rates on demand."
-      ];
-    case "arch-recovery":
-      return [
-        "Checks purchase invoice details against contract specs and highlights variance lines.",
-        "Auto-drafts cost recovery claims and routes them to material suppliers.",
-        "Protects architecture project margins against supplier-driven material cost inflation."
       ];
 
     // Solar
@@ -688,322 +516,7 @@ export default function OverhauledDashboard() {
         ) : null
       }
     },
-    law: {
-      title: "Boutique Corporate Law Firms",
-      icon: <Scale className="h-6 w-6 text-blue-600" />,
-      integrations: ["Clio Manage", "LawPay", "NetDocuments", "Smokeball"],
-      sales: {
-        kpis: [
-          {
-            id: "law-mandates",
-            name: "New Tier-1 Mandates",
-            value: "12",
-            capture: "Auto-profiled from executive intake details, company sizes, and venture funding rounds.",
-            routing: "Prioritizes high-value corporate inquiries and flags them directly inside partner review queues.",
-            benefits: "Ensures immediate response to premium mandates, increasing client conversion rates.",
-            chartData: [
-              { name: "Month 1", value: 4 },
-              { name: "Month 2", value: 6 },
-              { name: "Month 3", value: 9 },
-              { name: "Month 4", value: 12 }
-            ]
-          },
-          {
-            id: "law-retainer",
-            name: "Retainer Pipeline Value ($)",
-            value: "$450,000",
-            capture: "Captured from proposed engagement agreements and initial partner consultations.",
-            routing: "Connects agreement terms directly to secure payment links.",
-            benefits: "Provides a clear overview of incoming firm revenue before legal work is initiated.",
-            chartData: [
-              { name: "Month 1", value: 200000 },
-              { name: "Month 2", value: 280000 },
-              { name: "Month 3", value: 370000 },
-              { name: "Month 4", value: 450000 }
-            ]
-          }
-        ],
-        chart: mounted ? (
-          <ResponsiveContainer width="100%" height={240}>
-            <BarChart
-              layout="vertical"
-              data={[
-                { stage: 'Inquiries', count: 120 },
-                { stage: 'Conflict Checks', count: 85 },
-                { stage: 'Retained', count: 12 }
-              ]}
-              margin={{ left: 40 }}
-            >
-              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-              <XAxis type="number" stroke="#94a3b8" fontSize={11} />
-              <YAxis type="category" dataKey="stage" stroke="#94a3b8" fontSize={11} />
-              <Tooltip />
-              <Bar dataKey="count" fill="#2563eb" radius={[0, 4, 4, 0]} name="Volume" />
-            </BarChart>
-          </ResponsiveContainer>
-        ) : null
-      },
-      ops: {
-        kpis: [
-          {
-            id: "law-conflicts",
-            name: "Conflict Checks Cleared (24h)",
-            value: "100%",
-            capture: "Scanned from corporate registers, executive rosters, and opposing counsel listings.",
-            routing: "Sweeps client conflict databases to check for adverse parties before legal consultation.",
-            benefits: "Safeguards ethical compliance and avoids delays in clearing new matters.",
-            chartData: [
-              { name: "Month 1", value: 95 },
-              { name: "Month 2", value: 98 },
-              { name: "Month 3", value: 99 },
-              { name: "Month 4", value: 100 }
-            ]
-          },
-          {
-            id: "law-discovery",
-            name: "Active Discovery Dockets",
-            value: "34",
-            capture: "Initialized upon file receipt and client document uploads.",
-            routing: "Establishes secure matter workspaces and routes litigation records to corresponding folders.",
-            benefits: "Ensures critical client evidence and contract agreements are organized and immediately accessible.",
-            chartData: [
-              { name: "Month 1", value: 18 },
-              { name: "Month 2", value: 24 },
-              { name: "Month 3", value: 29 },
-              { name: "Month 4", value: 34 }
-            ]
-          }
-        ],
-        chart: mounted ? (
-          <ResponsiveContainer width="100%" height={240}>
-            <PieChart>
-              <Pie
-                data={[
-                  { name: 'M&A', value: 15 },
-                  { name: 'IP Litigation', value: 10 },
-                  { name: 'Corporate Immigration', value: 9 }
-                ]}
-                cx="50%"
-                cy="50%"
-                innerRadius={60}
-                outerRadius={80}
-                paddingAngle={5}
-                dataKey="value"
-              >
-                {[0, 1, 2].map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                ))}
-              </Pie>
-              <Tooltip />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
-            </PieChart>
-          </ResponsiveContainer>
-        ) : null
-      },
-      finance: {
-        kpis: [
-          {
-            id: "law-iolta",
-            name: "IOLTA Trust Balances ($)",
-            value: "$1.2M",
-            capture: "Reconciled from bank deposit alerts and verified client retainer payments.",
-            routing: "Coordinates secure client funds directly with corresponding matter ledgers.",
-            benefits: "Maintains absolute trust accounting compliance and prevents mixing with operating cash.",
-            chartData: [
-              { name: "Month 1", value: 800000 },
-              { name: "Month 2", value: 950000 },
-              { name: "Month 3", value: 1100000 },
-              { name: "Month 4", value: 1200000 }
-            ]
-          },
-          {
-            id: "law-hours",
-            name: "Unbilled Partner Hours",
-            value: "185 hrs",
-            capture: "Logged automatically from partner calendar blocks, client calls, and meeting records.",
-            routing: "Pushes partner billing details directly into draft invoice files.",
-            benefits: "Prevents billable time leakage and accelerates monthly invoicing review cycles.",
-            chartData: [
-              { name: "Month 1", value: 120 },
-              { name: "Month 2", value: 145 },
-              { name: "Month 3", value: 168 },
-              { name: "Month 4", value: 185 }
-            ]
-          }
-        ],
-        chart: mounted ? (
-          <ResponsiveContainer width="100%" height={240}>
-            <LineChart data={[
-              { name: 'Wk 1', Trust: 400000, Hours: 45 },
-              { name: 'Wk 2', Trust: 750000, Hours: 90 },
-              { name: 'Wk 3', Trust: 980000, Hours: 130 },
-              { name: 'Wk 4', Trust: 1200000, Hours: 185 }
-            ]}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-              <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} />
-              <YAxis yAxisId="left" stroke="#2563eb" fontSize={11} />
-              <YAxis yAxisId="right" orientation="right" stroke="#10b981" fontSize={11} />
-              <Tooltip formatter={(value, name) => name === "Trust" ? [`$${value}`, "Trust Account"] : [`${value} hrs`, "Unbilled Hours"]} />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
-              <Line yAxisId="left" type="monotone" dataKey="Trust" stroke="#2563eb" strokeWidth={2} activeDot={{ r: 6 }} name="Trust" />
-              <Line yAxisId="right" type="monotone" dataKey="Hours" stroke="#10b981" strokeWidth={2} name="Hours" />
-            </LineChart>
-          </ResponsiveContainer>
-        ) : null
-      }
-    },
-    architecture: {
-      title: "Luxury Architecture & Custom Builders",
-      icon: <Compass className="h-6 w-6 text-blue-600" />,
-      integrations: ["Buildertrend", "Houzz Pro", "BuilderPrime", "CoConstruct"],
-      sales: {
-        kpis: [
-          {
-            id: "arch-approvals",
-            name: "Schematic Design Approvals",
-            value: "92%",
-            capture: "Logged when clients verify floorplans, specifications, and digital renderings.",
-            routing: "Moves approved designs directly into the structural scheduling timeline.",
-            benefits: "Maintains momentum in the design phase and minimizes expensive redraw overhead.",
-            chartData: [
-              { name: "Month 1", value: 85 },
-              { name: "Month 2", value: 88 },
-              { name: "Month 3", value: 90 },
-              { name: "Month 4", value: 92 }
-            ]
-          },
-          {
-            id: "arch-leads",
-            name: "High-Value Custom Leads",
-            value: "26",
-            capture: "Analyzed using geographic location, property valuations, and custom build requests.",
-            routing: "Links site assessor parameters directly to prospective client profiles.",
-            benefits: "Targets marketing spend on high-net-worth parcel areas and waterfront designs.",
-            chartData: [
-              { name: "Month 1", value: 12 },
-              { name: "Month 2", value: 16 },
-              { name: "Month 3", value: 21 },
-              { name: "Month 4", value: 26 }
-            ]
-          }
-        ],
-        chart: mounted ? (
-          <ResponsiveContainer width="100%" height={240}>
-            <BarChart data={[
-              { name: 'Bel Air', Leads: 12 },
-              { name: 'Malibu', Leads: 8 },
-              { name: 'Atherton', Leads: 6 }
-            ]}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-              <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} />
-              <YAxis stroke="#94a3b8" fontSize={11} />
-              <Tooltip />
-              <Bar dataKey="Leads" fill="#2563eb" radius={[4, 4, 0, 0]} name="High-Value Leads Sourced" />
-            </BarChart>
-          </ResponsiveContainer>
-        ) : null
-      },
-      ops: {
-        kpis: [
-          {
-            id: "arch-permits",
-            name: "Variance Permits Pending",
-            value: "4",
-            capture: "Tracked against city building departments and zoning variance submittals.",
-            routing: "Coordinates permit status records directly with client dashboard schedules.",
-            benefits: "Highlights permitting bottlenecks early to adjust material and subcontractor schedules.",
-            chartData: [
-              { name: "Month 1", value: 1 },
-              { name: "Month 2", value: 2 },
-              { name: "Month 3", value: 3 },
-              { name: "Month 4", value: 4 }
-            ]
-          },
-          {
-            id: "arch-audits",
-            name: "Completed Site Audits",
-            value: "48",
-            capture: "Logged during foundation, framing, and final walk-through inspections.",
-            routing: "Pushes site status updates and progress photos directly to client portal dashboards.",
-            benefits: "Reinforces structural alignment and improves client reassurance during construction.",
-            chartData: [
-              { name: "Month 1", value: 28 },
-              { name: "Month 2", value: 35 },
-              { name: "Month 3", value: 42 },
-              { name: "Month 4", value: 48 }
-            ]
-          }
-        ],
-        chart: mounted ? (
-          <ResponsiveContainer width="100%" height={240}>
-            <BarChart
-              layout="vertical"
-              data={[
-                { stage: 'Schematic Design', completed: 42 },
-                { stage: 'Variance Filings', completed: 15 },
-                { stage: 'Site Audits Run', completed: 48 }
-              ]}
-              margin={{ left: 50 }}
-            >
-              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-              <XAxis type="number" stroke="#94a3b8" fontSize={11} />
-              <YAxis type="category" dataKey="stage" stroke="#94a3b8" fontSize={11} />
-              <Tooltip />
-              <Bar dataKey="completed" fill="#6366f1" radius={[0, 4, 4, 0]} name="Completed Tasks" />
-            </BarChart>
-          </ResponsiveContainer>
-        ) : null
-      },
-      finance: {
-        kpis: [
-          {
-            id: "arch-payments",
-            name: "Milestone Progress Payments ($)",
-            value: "$620,000",
-            capture: "Triggered automatically when a custom build stage is certified complete by the architect.",
-            routing: "Syncs physical milestone signatures directly with QuickBooks/BuilderPrime invoices.",
-            benefits: "Sustains project cash flow to cover supplier bills and subcontractor outlays.",
-            chartData: [
-              { name: "Month 1", value: 350000 },
-              { name: "Month 2", value: 450000 },
-              { name: "Month 3", value: 540000 },
-              { name: "Month 4", value: 620000 }
-            ]
-          },
-          {
-            id: "arch-recovery",
-            name: "Material Variance Cost Recovery",
-            value: "$15,400",
-            capture: "Tracked by comparing estimated cost codes with supplier invoicing updates.",
-            routing: "Alerts management of material cost increases, linking variances to change orders.",
-            benefits: "Shields builder margins from volatile supply chain prices and material inflation.",
-            chartData: [
-              { name: "Month 1", value: 5000 },
-              { name: "Month 2", value: 8200 },
-              { name: "Month 3", value: 11000 },
-              { name: "Month 4", value: 15400 }
-            ]
-          }
-        ],
-        chart: mounted ? (
-          <ResponsiveContainer width="100%" height={240}>
-            <AreaChart data={[
-              { name: 'Stage 1', Payments: 150000, Recovery: 2200 },
-              { name: 'Stage 2', Payments: 320000, Recovery: 5400 },
-              { name: 'Stage 3', Payments: 620000, Recovery: 15400 }
-            ]}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-              <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} />
-              <YAxis stroke="#94a3b8" fontSize={11} />
-              <Tooltip formatter={(value) => `$${value}`} />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
-              <Area type="monotone" dataKey="Payments" stroke="#2563eb" fillOpacity={0.05} fill="#2563eb" strokeWidth={2} name="Payments" />
-              <Area type="monotone" dataKey="Recovery" stroke="#10b981" fillOpacity={0.05} fill="#10b981" strokeWidth={2} name="Cost Recovery" />
-            </AreaChart>
-          </ResponsiveContainer>
-        ) : null
-      }
-    },
+
     solar: {
       title: "Solar & Clean Energy EPC",
       icon: <Sun className="h-6 w-6 text-blue-600" />,
@@ -1589,8 +1102,7 @@ export default function OverhauledDashboard() {
                         className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:bg-white"
                       >
                         <option value="construction">Commercial Construction</option>
-                        <option value="law">Boutique Corporate Law</option>
-                        <option value="architecture">Luxury Architecture</option>
+
                         <option value="solar">Solar & Clean Energy</option>
                       </select>
                     </div>

@@ -30,51 +30,7 @@
     *   *What to show in UI:* A back-office ledger displaying active accounts receivable and project milestones[cite: 1].
     *   *The Agentic Action:* The system tracks project milestone handoffs from the field[cite: 1]. The moment a site phase is marked complete in Rhumbix or Procore, OpsFlash executes an API call to Sage 100 or QuickBooks Enterprise to generate a draft Progressive Invoice, automatically calculating and holding the mandatory 10% retainage buffer line-item without human intervention[cite: 1].
 
----
 
-### Vertical 2: High-End Boutique Corporate Law Firms
-*   **Target Market:** Independent boutique law firms handling Mergers & Acquisitions (M&A), Intellectual Property (IP), and Corporate Immigration ($3M to $15M ARR)[cite: 1].
-*   **Core Industry Pain Points:** Billable time leakage, tedious and error-prone manual conflict checks, and strict regulatory compliance issues surrounding trust accounting (IOLTA).
-*   **Expanded Systems Coverage:** 
-    *   *Practice & Case Management (CRM):* Clio Manage, Filevine, Smokeball[cite: 1], MyCase, LexisNexis.
-    *   *Legal Invoicing & Trust Billing:* LawPay, Clio Payments[cite: 1], QuickBooks Online Advanced.
-    *   *Document Management Ecosystem:* NetDocuments, iManage[cite: 1], DocuSign, SharePoint.
-*   **Vertical Vocabulary:** Retainers, Conflict Checks, Billable Hours, Discovery Documents, Corporate Trust, Litigators, Matter Numbers, IOLTA Accounts[cite: 1], Evergreen Retainers, Depositions.
-
-#### Interactive Agentic Demo Flow:
-*   **[01] Marketing & Intake View:**
-    *   *What to show in UI:* An elite corporate client intake stream[cite: 1]. A high-priority legal counsel request hits the frontend regarding an impending M&A structural filing[cite: 1].
-    *   *The Agentic Action:* OpsFlash fires immediate background API lookups to corporate data systems[cite: 1]. The lead card instantly auto-populates with the company’s current venture funding tier, legal entity status, and executive roster, automatically classifying the lead as a "Tier-1 Mandate"[cite: 1].
-*   **[02] Operational Routing & Dispatch View:**
-    *   *What to show in UI:* An automated conflict-clearing interface and a multi-partner calendar matrix[cite: 1].
-    *   *The Agentic Action:* The platform initiates an autonomous backend sweep across the firm's active client database in Clio to check for compliance and conflicts of interest[cite: 1]. Once cleared, the AI structures a secure digital profile, flags potential legal precedents based on the intake data, and fires an SMS containing an encrypted scheduling link directly to the senior partner’s device[cite: 1].
-*   **[03] Finance & Billing Automation View:**
-    *   *What to show in UI:* A transaction ledger displaying corporate trust allocations and retainer progress[cite: 1].
-    *   *The Agentic Action:* The consultation finishes[cite: 1]. OpsFlash tracks the status update and immediately pings LawPay, programmatically generating a secure corporate trust retainer invoice[cite: 1]. It sends the payment link straight to the client's executive team via text, and creates a designated, compliant folder layout inside NetDocuments for incoming discovery files[cite: 1].
-
----
-
-### Vertical 3: Luxury Architecture & Custom Home Builders
-*   **Target Market:** High-end boutique architectural firms and premium custom residential builders handling projects starting at $250k into the millions[cite: 1].
-*   **Core Industry Pain Points:** Managing volatile client expectations, tracking endless design revisions across platforms, and mitigating material variance costs.
-*   **Expanded Systems Coverage:** 
-    *   *Project Management & Client Portals:* Buildertrend, CoConstruct[cite: 1], Asana.
-    *   *Design & Specification Tracking:* Houzz Pro, Mosaik[cite: 1], AutoCAD, SketchUp, Chief Architect, Matterport.
-    *   *Accounting & Production Tracking:* BuilderPrime, QuickBooks Online[cite: 1], Xero.
-*   **Vertical Vocabulary:** Schematic Design, Material Specs, Site Audits, Renderings, Project Phasing, Change-Mates, Variance Permits[cite: 1], Moodboards, Punch Lists.
-
-#### Interactive Agentic Demo Flow:
-*   **[01] Marketing & Intake View:**
-    *   *What to show in UI:* An aesthetic, asset-heavy inquiry dashboard[cite: 1]. A lead submits a brief for a custom luxury waterfront estate[cite: 1].
-    *   *The Agentic Action:* OpsFlash connects instantly to county tax assessor APIs and local zoning databases[cite: 1]. The dashboard appends parcel values, historical boundary maps, flood plane variances, and local square-footage restrictions directly to the client profile[cite: 1].
-*   **[02] Operational Routing & Dispatch View:**
-    *   *What to show in UI:* A digital asset pipeline showing client onboarding stages[cite: 1].
-    *   *The Agentic Action:* The system auto-provisions a secure, white-labeled client onboarding space inside Buildertrend or CoConstruct, maps the site data directly into a blank "Schematic Design" pipeline, and texts a customized asset-upload link to the client[cite: 1]. As clients upload inspiration images, the AI tags them for specific material cross-referencing.
-*   **[03] Finance & Billing Automation View:**
-    *   *What to show in UI:* A phase-by-phase architectural milestone tracker[cite: 1].
-    *   *The Agentic Action:* The client approves a design rendering stage[cite: 1] directly via a tracked email link. OpsFlash detects this, pushes an API call to generate a milestone invoice package[cite: 1], and updates the BuilderPrime ledger. It simultaneously cues a localized geographic review loop to bolster the firm's local Google Map Pack positioning across that specific affluent zip code[cite: 1].
-
----
 
 ### Vertical 4: High-End Solar & Clean Energy EPCs
 *   **Target Market:** Independent, mid-tier Engineering, Procurement, and Construction (EPC) companies executing residential and commercial clean energy projects ($5M to $20M ARR)[cite: 1].
@@ -107,11 +63,7 @@ flowchart TD
     A[OpsFlash Next.js Dashboard<br/>Dynamic Theme & Agentic Hub] --> B{Supabase Central DB<br/>Live Configuration & Profiles}
     
     B --> C(Commercial Construction)
-    B --> D(Boutique Law Firms)
-    B --> E(Luxury Architecture)
     B --> F(Solar EPC)
 
     C -.-> C1[n8n Webhook Listener] -.-> C2[Procore/Sage 100]
-    D -.-> D1[Clay Live Data Enrichment] -.-> D2[Clio/LawPay]
-    E -.-> E1[Claude Code/LLM Parser] -.-> E2[Buildertrend/QuickBooks]
     F -.-> F1[n8n Autonomous Dispatch] -.-> F2[Aurora Solar/Scoop Solar]

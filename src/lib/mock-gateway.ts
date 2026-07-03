@@ -15,28 +15,7 @@ export interface GISResult {
   zoningClass: string;
 }
 
-export interface ConflictResult {
-  conflictFound: boolean;
-  searchedRecords: number;
-  status: 'CLEAR' | 'CONFLICT_FOUND';
-  matches: string[];
-}
 
-export interface TrustRetainerResult {
-  invoiceId: string;
-  paymentUrl: string;
-  targetAccount: string;
-  amount: number;
-  status: 'UNPAID' | 'PAID';
-}
-
-export interface ZoningResult {
-  setbackFrontFeet: number;
-  maxHeightFeet: number;
-  lotCoveragePct: number;
-  floodZone: string;
-  marketValue: number;
-}
 
 export interface UtilityBillResult {
   accountNumber: string;
@@ -77,58 +56,7 @@ export async function queryGISMapping(address: string): Promise<GISResult> {
   };
 }
 
-// 2. Corporate Law Tools
-export async function enrichCorporateIntake(companyName: string): Promise<{
-  fundingTier: string;
-  entityStatus: string;
-  roster: string[];
-  classification: string;
-}> {
-  console.log("Enriching corporate intake for company:", companyName);
-  await new Promise(resolve => setTimeout(resolve, 1200));
-  return {
-    fundingTier: "Series B ($18M Raised)",
-    entityStatus: "Active Delaware C-Corp",
-    roster: ["Sarah Chen (CEO)", "Marcus Vance (CFO)"],
-    classification: "Tier-1 Mandate",
-  };
-}
 
-export async function sweepClioConflicts(clientName: string, opposingParty: string): Promise<ConflictResult> {
-  console.log("Sweeping conflicts in Clio for client and opposing party:", clientName, opposingParty);
-  await new Promise(resolve => setTimeout(resolve, 1800));
-  const isConflict = opposingParty.toLowerCase().includes("vanguard") || opposingParty.toLowerCase().includes("apex");
-  return {
-    conflictFound: isConflict,
-    searchedRecords: 1420,
-    status: isConflict ? 'CONFLICT_FOUND' : 'CLEAR',
-    matches: isConflict ? [opposingParty] : [],
-  };
-}
-
-// 3. Luxury Architecture Tools
-export async function queryZoningAndTaxAssessor(parcelId: string): Promise<ZoningResult> {
-  console.log("Querying zoning and tax assessor for parcel:", parcelId);
-  await new Promise(resolve => setTimeout(resolve, 1400));
-  return {
-    setbackFrontFeet: 25,
-    maxHeightFeet: 35,
-    lotCoveragePct: 40.0,
-    floodZone: "Zone AE - High Risk",
-    marketValue: 1850000,
-  };
-}
-
-export async function autoTagInspirationImages(imageUrls: string[]): Promise<string[]> {
-  console.log("Running auto-tagger on inspiration images:", imageUrls);
-  await new Promise(resolve => setTimeout(resolve, 1600));
-  return [
-    "Carrara Marble Countertops",
-    "Floor-to-Ceiling Structural Glass",
-    "Brushed Brass Plumbing Fixtures",
-    "Wire-Brushed White Oak Floors"
-  ];
-}
 
 // 4. Solar EPC Tools
 export async function parseUtilityBill(billUrl: string): Promise<UtilityBillResult> {
@@ -154,14 +82,4 @@ export async function calculateSatelliteShading(address: string, annualKwh: numb
   };
 }
 
-export async function generate_lawpay_retainer(matterId: string, amount: number): Promise<TrustRetainerResult> {
-  console.log("Generating LawPay retainer for matter and amount:", matterId, amount);
-  await new Promise(resolve => setTimeout(resolve, 1400));
-  return {
-    invoiceId: "INV-LAW-9912",
-    paymentUrl: "https://lawpay.secure/trust/9912",
-    targetAccount: "IOLTA Trust Account - Chase Bank",
-    amount,
-    status: "UNPAID",
-  };
-}
+
