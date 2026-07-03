@@ -771,9 +771,12 @@ export default function OverhauledDashboard() {
             onClick={handleReset}
             className="flex items-center gap-2 cursor-pointer group z-10"
           >
-            <div className="h-8 w-8 rounded bg-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-sm group-hover:bg-blue-700 transition-colors">
-              O
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.jpg"
+              alt="OpsFlash Logo"
+              className="h-8 w-8 object-contain rounded-lg shadow-sm"
+            />
             <div>
               <span className="font-bold text-lg tracking-tight text-slate-900">OpsFlash</span>
               <span className="text-[10px] block text-slate-500 font-semibold tracking-wider uppercase -mt-1">Command Center</span>
