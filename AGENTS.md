@@ -8,11 +8,15 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 These rules apply to any agent working in this workspace.
 
-## 1. Product Positioning & Client Rules
-*   **The Agentic Command Center Positioning:** OpsFlash is a centralized "pane of glass" bringing together siloed client applications (Marketing, Operations, Finance) into a single automated ecosystem. Do not pitch it as replacing existing infrastructure.
-*   **Customizable Interface:** All dashboard views, color schemes, and data fields are modular and custom-branded to their operational requirements.
-*   **The Client-Facing Stack Rule:** NEVER disclose the underlying developer tech stack (e.g., Next.js, Supabase, n8n, React, APIs, Webhooks, SQL, databases) to prospects or in user-facing views/modals. Frame all data mapping and routing around business value and native tools-to-tools flow.
-*   **Pricing Strategy:** Advocate for value-based volume pricing (workflows executed, data synced) rather than per-seat pricing.
+## 1. Product Definition & Enterprise Positioning
+*   **The Custom Operations Layer:** OpsFlash is a custom enterprise operations layer designed and deployed specifically for each enterprise organization. It is NOT a self-service SaaS, generic dashboard, BI tool, AI chatbot, or workflow engine replacement.
+*   **Core Philosophy:** *"Your systems remain. OpsFlash makes them work together."* OpsFlash unifies existing CRMs, ERPs, databases, APIs, spreadsheets, and files into a single operational command center.
+*   **Action-First Architecture:** OpsFlash does not just display data—it enables high-leverage operators to trigger multi-system actions and automated cascades from a single interface (Monitor → Understand → Decide → Act → Automate).
+*   **Dedicated Private Deployment:** Deployed into client-controlled dedicated infrastructure (VPS / private cloud), ensuring data sovereignty, compliance, and enterprise governance.
+*   **Target Markets & Deal Size:** High-value enterprise implementations (INR 20 lakh / $25k+ and above) across the US, GCC, and Europe.
+*   **Strict Tech Stack Masking:** Never disclose internal implementation details (e.g. n8n, Supabase, specific backend scripts) in user-facing marketing views. Focus purely on business capability and native cross-tool operational outcomes.
 
-## 2. Coding and Tech Stack Guidelines
-*   **UI Aesthetic:** Crisp, modern, White and Primary Blue SaaS aesthetic (similar to Stripe or Vercel's light mode). High-contrast typography, clean grid alignments, subtle border highlights, and professional micro-interactions. No dark mode options.
+## 2. Visual & Code Aesthetics
+*   **Aesthetic:** Crisp, modern, White and Primary Blue SaaS aesthetic (reminiscent of Stripe / Linear). High-contrast navy typography, generous whitespace, subtle borders, and sophisticated motion. Strictly NO dark mode.
+*   **Motion Language:** 5 primary patterns (Flow, Assemble, Transform, Execute, Ambient).
+*   **Code Structure:** Modular, clean component hierarchy in `src/components/`, content in `src/content/`, and technical design docs in `docs/`.
