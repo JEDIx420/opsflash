@@ -1,5 +1,7 @@
 # OpsFlash Enterprise Website
 
+[Explore OpsFlash](https://opsflash.cloud/) · Built by [Eagle Eye Systems](https://eagleeyesystems.in/)
+
 > **"Your systems remain. OpsFlash makes them work together."**
 
 OpsFlash is a custom enterprise operations layer designed and deployed specifically for each enterprise organization. It unifies disparate systems (CRMs, ERPs, databases, APIs, email, spreadsheets, and files) into a unified operational command center deployed into client-controlled dedicated infrastructure.
